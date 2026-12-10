@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-10",
+  "sources_checked": ["topjobs.lk", "itpro.lk", "Himalayas", "Jobgether", "We Work Remotely", "Remotive", "Working Nomads", "Remote OK", "EU Remote Jobs", "Dice"],
+  "jobs": [
+    {"group": "us", "kind": "PM", "role": "Project Manager (Epic Inpatient Applications)", "company": "Lorvin Technologies", "location": "US remote", "arrangement": "Remote", "fit": "Strong", "posted": "2026-12-10", "closes": "", "note": "Epic EHR inpatient, contract", "url": "https://www.dice.com/job-detail/29139b1e-c58d-4b1e-8449-9a900381f7d8"},
+    {"group": "us", "kind": "BA", "role": "Healthcare EDI Business Analyst", "company": "Infinite Computer Solutions (ICS)", "location": "US remote", "arrangement": "Remote", "fit": "Strong", "posted": "2026-12-10", "closes": "", "note": "Payer EDI interoperability, 8 to 10 yrs, full time", "url": "https://www.dice.com/job-detail/7535d1bf-cc1a-4693-b240-e523b27af221"},
+    {"group": "us", "kind": "BA", "role": "BA with Healthcare Payer Operations (Appeals & Grievances)", "company": "Swanktek Inc", "location": "US remote", "arrangement": "Remote", "fit": "Good", "posted": "2026-12-10", "closes": "", "note": "Payer A&G, CMS, 10 yrs, 12 month contract", "url": "https://www.dice.com/job-detail/09506cb4-24b9-47a1-9304-d0f145f33a13"},
+    {"group": "us", "kind": "PM", "role": "Healthcare IT Project Manager", "company": "Talent Software Services, Inc", "location": "US remote", "arrangement": "Remote", "fit": "Good", "posted": "2026-12-10", "closes": "", "note": "Healthcare IT, contract", "url": "https://www.dice.com/job-detail/baffd1f2-3baa-4857-b801-afea3c49294e"}
+  ]
+}
