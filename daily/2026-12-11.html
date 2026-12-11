@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>New Roles, 11 Dec 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0} img{max-width:100%}
+/* Layout: one working column; summary strip, filter bar, then grouped tables. Clinical teal accent. */
+:root{
+  --bg:#f6f8f8; --surface:#ffffff; --fg:#17242a; --muted:#5b6b72; --line:#dbe3e5;
+  --accent:#0f7c80; --accent-soft:#e0f1f1;
+  --good:#1d7a46; --good-soft:#e2f3e8; --warn:#9a5b00; --warn-soft:#fbefd9; --bad:#a3302b; --bad-soft:#f8e3e1;
+  --display:"Public Sans",system-ui,sans-serif; --body:"Public Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1719; --surface:#162225; --fg:#e3ecee; --muted:#93a6ab; --line:#26363a;
+  --accent:#4fc3c4; --accent-soft:#163a3c;
+  --good:#6fd39a; --good-soft:#173527; --warn:#f0b85a; --warn-soft:#3a2c12; --bad:#f08b84; --bad-soft:#3d1d1b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1719; --surface:#162225; --fg:#e3ecee; --muted:#93a6ab; --line:#26363a;
+  --accent:#4fc3c4; --accent-soft:#163a3c;
+  --good:#6fd39a; --good-soft:#173527; --warn:#f0b85a; --warn-soft:#3a2c12; --bad:#f08b84; --bad-soft:#3d1d1b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+h1{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-family:var(--display);font-size:1.15rem;margin:0;text-wrap:balance}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--muted);max-width:68ch;margin:6px 0 0}
+.profile{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.chipcard{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
+.chipcard b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:2px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 20px;font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.stats span strong{color:var(--fg);font-weight:500}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:10px;z-index:5;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-size:.85rem;border:0;background:none;color:var(--fg);padding:6px 12px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.seg button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=search]{font:inherit;font-size:.9rem;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);flex:1 1 200px;min-width:0}
+section{display:grid;gap:10px}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.sechead p{margin:0;color:var(--muted);font-size:.88rem}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:.88rem}
+th{text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.role{font-weight:600;min-width:200px}
+td.role small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
+td.date{font-family:var(--mono);font-size:.8rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.p-remote{background:var(--accent-soft);color:var(--accent)}
+.p-hybrid{background:var(--good-soft);color:var(--good)}
+.p-onsite{background:var(--line);color:var(--muted)}
+.f-strong{background:var(--good-soft);color:var(--good)}
+.f-good{background:var(--accent-soft);color:var(--accent)}
+.f-stretch{background:var(--warn-soft);color:var(--warn)}
+.soon{background:var(--bad-soft);color:var(--bad)}
+.old{color:var(--warn)}
+a{color:var(--accent)}
+td a{font-weight:500;white-space:nowrap}
+.applied{width:18px;height:18px;accent-color:var(--accent)}
+tr.done td{opacity:.5}
+.empty{padding:14px;color:var(--muted)}
+.notes{display:grid;gap:8px;font-size:.9rem;color:var(--muted);max-width:80ch}
+.notes ul{margin:0;padding-left:18px;display:grid;gap:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem}
+.nav a{font-weight:500}
+.daylist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.daylist li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.daylist .d{font-family:var(--mono);font-weight:500;min-width:120px}
+.daylist .c{color:var(--muted);font-size:.88rem}
+</style></head><body>
+<div class="wrap"><header><div class="eyebrow">Daily job watch · 11 December 2026</div><h1>New roles, 11 December 2026</h1><p class="lede">Roles found for the first time on this date. Earlier roles are in the main report and on earlier dates.</p></header><nav class="nav" aria-label="Pages"><a href="../">Main report</a> <a href="./">All dates</a> <a href="2026-12-10.html">&larr; 10 Dec 2026</a></nav><div class="stats"><span><strong>15</strong> new roles</span><span><strong>2</strong> strong fit</span><span><strong>0</strong> closing within 3 days</span></div><section><div class="sechead"><h2>Sri Lanka: onsite, hybrid and local remote</h2><p>Roles hiring in Sri Lanka.</p></div><div class="tbl"><table><thead><tr><th>Role</th><th>Company</th><th>Location</th><th>Arrangement</th><th>Posted</th><th>Closes</th><th>Fit</th><th>Ad</th></tr></thead><tbody><tr><td class="role">Senior Project Manager<small>Software company, topjobs Ref 1581102</small></td><td>Treinetic (Pvt) Ltd</td><td>Battaramulla</td><td><span class="pill p-onsite">Onsite / not stated</span></td><td class="date">11 Dec 2026</td><td class="date">25 Dec 2026</td><td><span class="pill f-good">Good</span></td><td><a href="https://www.topjobs.lk/applicant/vacancybyfunctionalarea.jsp?FA=MGT" target="_blank" rel="noopener">Open ad</a></td></tr></tbody></table></div></section><section><div class="sechead"><h2>Remote, open to Sri Lanka</h2><p>Remote roles open to Anywhere, Asia, APAC, or a country list that includes Sri Lanka.</p></div><div class="tbl"><table><thead><tr><th>Role</th><th>Company</th><th>Location</th><th>Arrangement</th><th>Posted</th><th>Closes</th><th>Fit</th><th>Ad</th></tr></thead><tbody><tr><td class="role">Forward Deployed Product Manager, New Verticals<small>Health system finance, 7 to 9 yrs, 50% US travel, check Sri Lanka eligibility</small></td><td>Midstream Health</td><td>Probably worldwide</td><td><span class="pill p-remote">Remote</span></td><td class="date">10 Dec 2026</td><td class="date">Not shown</td><td><span class="pill f-good">Good</span></td><td><a href="https://remoteok.com/remote-jobs/remote-forward-deployed-product-manager-new-verticals-midstream-health-1138826" target="_blank" rel="noopener">Open ad</a></td></tr><tr><td class="role">Product Manager<small>Consumer AI mobile app, mid-level</small></td><td>TensorPass</td><td>Anywhere</td><td><span class="pill p-remote">Remote</span></td><td class="date">09 Dec 2026</td><td class="date">08 Jan 2027</td><td><span class="pill f-stretch">Stretch</span></td><td><a href="https://himalayas.app/companies/tensorpass/jobs/product-manager" target="_blank" rel="noopener">Open ad</a></td></tr><tr><td class="role">Salesforce Business Analyst<small>Salesforce implementations, 3+ yrs, long-term contract</small></td><td>fusionSpan</td><td>Anywhere</td><td><span class="pill p-remote">Remote</span></td><td class="date">08 Dec 2026</td><td class="date">Not shown</td><td><span class="pill f-stretch">Stretch</span></td><td><a href="https://www.remoterocketship.com/publicjobs/company/fusionspan/jobs/salesforce-business-analyst-worldwide-remote/" target="_blank" rel="noopener">Open ad</a></td></tr><tr><td class="role">Odoo Business Analyst / Functional Consultant<small>Odoo ERP, 4+ yrs, check Sri Lanka eligibility</small></td><td>Happify Code</td><td>Worldwide</td><td><span class="pill p-remote">Remote</span></td><td class="date">03 Dec 2026</td><td class="date">Not shown</td><td><span class="pill f-stretch">Stretch</span></td><td><a href="https://djinni.co/jobs/861031-odoo-business-analyst-functional-consultant/" target="_blank" rel="noopener">Open ad</a></td></tr></tbody></table></div></section><section><div class="sechead"><h2>Remote with European companies</h2><p>Europe-based teams whose adverts allow working from Sri Lanka or anywhere, usually with some overlap with European hours.</p></div><div class="tbl"><table><thead><tr><th>Role</th><th>Company</th><th>Location</th><th>Arrangement</th><th>Posted</th><th>Closes</th><th>Fit</th><th>Ad</th></tr></thead><tbody><tr><td class="role">Project Manager, AI<small>Data and AI consulting, German a plus</small></td><td>W9R</td><td>Anywhere</td><td><span class="pill p-remote">Remote</span></td><td class="date">09 Dec 2026</td><td class="date">Not shown</td><td><span class="pill f-stretch">Stretch</span></td><td><a href="https://www.remoterocketship.com/publicjobs/company/w9r-eu/jobs/project-manager-ai-worldwide-remote/" target="_blank" rel="noopener">Open ad</a></td></tr><tr><td class="role">Senior AI Product Owner / Product Builder<small>Regulated industries incl. health, 10+ yrs, German B2+ required</small></td><td>W9R</td><td>Anywhere, CET overlap</td><td><span class="pill p-remote">Remote</span></td><td class="date">01 Dec 2026</td><td class="date">Not shown</td><td><span class="pill f-stretch">Stretch</span></td><td><a href="https://www.remoterocketship.com/publicjobs/company/w9r-eu/jobs/senior-ai-product-owner-product-builder-worldwide-remote/" target="_blank" rel="noopener">Open ad</a></td></tr></tbody></table></div></section><section><div class="sechead"><h2>Remote healthcare, check eligibility</h2><p>Close skill match, but probably US-only.</p></div><div class="tbl"><table><thead><tr><th>Role</th><th>Company</th><th>Location</th><th>Arrangement</th><th>Posted</th><th>Closes</th><th>Fit</th><th>Ad</th></tr></thead><tbody><tr><td class="role">Technical Product Owner<small>Medicaid HHS, HL7, FHIR, 15+ yrs, 12 month contract</small></td><td>MOONITSolutions Inc.</td><td>US remote</td><td><span class="pill p-remote">Remote</span></td><td class="date">11 Dec 2026</td><td class="date">Not shown</td><td><span class="pill f-strong">Strong</span></td><td><a href="https://www.dice.com/job-detail/184b3422-6d45-481c-9e90-8d939344b777" target="_blank" rel="noopener">Open ad</a></td></tr><tr><td class="role">Technical Program Manager, Federal EHR Interoperability<small>Federal EHR, FHIR, TEFCA, US citizenship required</small></td><td>Optima Global Solutions</td><td>US remote</td><td><span class="pill p-remote">Remote</span></td><td class="date">11 Dec 2026</td><td class="date">Not shown</td><td><span class="pill f-strong">Strong</span></td><td><a href="https://www.dice.com/job-detail/f1cdd629-619b-4795-86e5-43d07b8df20c" target="_blank" rel="noopener">Open ad</a></td></tr><tr><td class="role">Senior Business Analyst / QA Engineer<small>HL7, FHIR, EHR, 10+ yrs, half QA, W2</small></td><td>Astir IT Solutions</td><td>US remote</td><td><span class="pill p-remote">Remote</span></td><td class="date">11 Dec 2026</td><td class="date">Not shown</td><td><span class="pill f-good">Good</span></td><td><a href="https://www.dice.com/job-detail/3bf2d6a7-50b7-48d0-bafd-f09d4e73799d" target="_blank" rel="noopener">Open ad</a></td></tr><tr><td class="role">Program Manager, Healthcare Payment Platform Migration<small>Payer claims migration, 12+ yrs, Pacific hours</small></td><td>aptlogix LLC</td><td>US remote</td><td><span class="pill p-remote">Remote</span></td><td class="date">11 Dec 2026</td><td class="date">Not shown</td><td><span class="pill f-good">Good</span></td><td><a href="https://www.dice.com/job-detail/7c4dc37f-aeba-441f-9654-15af28cc55ab" target="_blank" rel="noopener">Open ad</a></td></tr><tr><td class="role">Healthcare Business Analyst<small>Payer consent management, W2 contract</small></td><td>MetaSense, Inc.</td><td>US remote</td><td><span class="pill p-remote">Remote</span></td><td class="date">11 Dec 2026</td><td class="date">Not shown</td><td><span class="pill f-stretch">Stretch</span></td><td><a href="https://www.dice.com/job-detail/55781afe-e41a-4268-a2bc-17c8720e0a3a" target="_blank" rel="noopener">Open ad</a></td></tr><tr><td class="role">Product Owner<small>Payer claims, Facets, SAFe, contract</small></td><td>Spar Information Systems</td><td>US remote</td><td><span class="pill p-remote">Remote</span></td><td class="date">10 Dec 2026</td><td class="date">Not shown</td><td><span class="pill f-good">Good</span></td><td><a href="https://www.dice.com/job-detail/fcbaf2de-f181-452f-9019-6534a29e5305" target="_blank" rel="noopener">Open ad</a></td></tr><tr><td class="role">Senior Project Manager (Health Care PM)<small>Medicare, Medicaid, pharmacy, CMS rules</small></td><td>Infinite Computer Solutions</td><td>US remote</td><td><span class="pill p-remote">Remote</span></td><td class="date">10 Dec 2026</td><td class="date">Not shown</td><td><span class="pill f-good">Good</span></td><td><a href="https://www.dice.com/job-detail/f84b0b5f-c243-4bd3-aedc-1bf945759070" target="_blank" rel="noopener">Open ad</a></td></tr><tr><td class="role">Product Owner, Oncology Data Products<small>Oncology data, W2 only</small></td><td>Innovative IT Solutions Inc</td><td>US remote</td><td><span class="pill p-remote">Remote</span></td><td class="date">10 Dec 2026</td><td class="date">Not shown</td><td><span class="pill f-good">Good</span></td><td><a href="https://www.dice.com/job-detail/e2a2f3fc-1ee7-46f6-b2c6-3866746db913" target="_blank" rel="noopener">Open ad</a></td></tr></tbody></table></div></section><div class="notes"><p>Sources checked: topjobs.lk, itpro.lk, ikman.lk, levels.fyi, IFS careers, Acumatica careers, LSEG careers, VitalHub, 99x, WSO2, John Keells IT, Himalayas, Jobgether, Remotive, Remote Rocketship, We Work Remotely, Remote OK, Arc.dev, Arbeitnow, EU Remote Jobs, Landing.jobs, Berlin Startup Jobs, Djinni, Dice.</p><p>Confirm each role is still open on the employer's site before applying.</p></div></div></body></html>
