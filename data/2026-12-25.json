@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-25",
+  "sources_checked": [
+    "topjobs.lk",
+    "itpro.lk",
+    "IFS careers",
+    "VitalHub",
+    "John Keells IT",
+    "99x",
+    "Zone24x7",
+    "LinkedIn",
+    "Himalayas",
+    "Jobgether",
+    "EU Remote Jobs",
+    "We Work Remotely",
+    "Remote OK",
+    "Remotive",
+    "Working Nomads",
+    "Arbeitnow",
+    "Arc.dev",
+    "Remote Rocketship",
+    "Real Work From Anywhere",
+    "Wellfound",
+    "NoDesk",
+    "Landing.jobs",
+    "Dice",
+    "Web search"
+  ],
+  "jobs": [
+    {
+      "group": "us",
+      "kind": "PM",
+      "role": "Project Manager, Clinical Applications III (Senior)",
+      "company": "INSPYR Solutions",
+      "location": "US remote (Eastern hours)",
+      "arrangement": "Remote",
+      "fit": "Strong",
+      "posted": "2026-12-24",
+      "closes": "",
+      "note": "OnBase / Epic, 10+ years, PMP, US work authorization required",
+      "url": "https://www.dice.com/job-detail/d13df1ed-78a2-42be-aba1-1298826490b9"
+    },
+    {
+      "group": "rem",
+      "kind": "Product",
+      "role": "Product Manager, Global Stocks (APAC)",
+      "company": "Alpaca",
+      "location": "APAC country list",
+      "arrangement": "Remote",
+      "fit": "Good",
+      "posted": "2026-12-24",
+      "closes": "2027-02-22",
+      "note": "Brokerage fintech, APAC equities, 5+ years, check Sri Lanka eligibility",
+      "url": "https://himalayas.app/companies/alpaca/jobs/product-manager-global-stocks-product-manager-global-stocks-apac"
+    },
+    {
+      "group": "eu",
+      "kind": "Product",
+      "role": "Product Manager",
+      "company": "MailerLite",
+      "location": "Anywhere (4+ hrs CET overlap)",
+      "arrangement": "Remote",
+      "fit": "Good",
+      "posted": "2026-12-24",
+      "closes": "",
+      "note": "Email marketing SaaS, 5+ years in SaaS, EUR 60k",
+      "url": "https://www.remoterocketship.com/publicjobs/company/mailerlite-2/jobs/product-manager-worldwide-remote-2/"
+    },
+    {
+      "group": "eu",
+      "kind": "PM",
+      "role": "Delivery Manager (Datacenter Field Services), Sri Lanka",
+      "company": "Rebootmonkey",
+      "location": "Sri Lanka",
+      "arrangement": "Remote",
+      "fit": "Stretch",
+      "posted": "",
+      "closes": "2027-02-22",
+      "note": "Datacenter hardware, 10+ years, contractor, EUR 800/month plus commission, CET overlap",
+      "url": "https://himalayas.app/companies/rebootmonkey/jobs/delivery-manager-datacenter-field-services-sri-lanka"
+    }
+  ]
+}
